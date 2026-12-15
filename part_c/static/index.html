@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Brew — Support Ops (WISMO)</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Daily Brew Support Ops</h1>
+        <p class="subtitle">Internal "Where is my order?" lookup, flags &amp; reply workbench</p>
+      </div>
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Orders</span>
+          <strong class="stat-value" id="stat-orders">—</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Open Tickets</span>
+          <strong class="stat-value" id="stat-tickets">—</strong>
+        </div>
+        <button class="stat-card stat-alert" id="btn-jump-delayed" type="button">
+          <span class="stat-label">Shipped &gt; 7d</span>
+          <strong class="stat-value" id="stat-delayed">—</strong>
+        </button>
+        <div class="stat-card stat-warn">
+          <span class="stat-label">&gt;1 Open Ticket</span>
+          <strong class="stat-value" id="stat-multi">—</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Customer / Order Lookup -->
+    <section class="panel search-panel">
+      <form id="search-form" class="search-bar">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search by Phone (9876500011), Order ID (DB10231), or AWB (DL883201)..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="button" id="clear-search" class="btn btn-ghost">Clear</button>
+      </form>
+      <div class="quick-examples">
+        <span>Try:</span>
+        <button type="button" class="chip" data-query="9876500011">9876500011 (Asha R)</button>
+        <button type="button" class="chip" data-query="DB10232">DB10232 (Order ID)</button>
+        <button type="button" class="chip" data-query="DL883355">DL883355 (AWB)</button>
+      </div>
+      <div id="search-results" class="search-results hidden"></div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-row">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="tickets">Open Tickets</button>
+        <button type="button" class="tab" data-tab="delayed">Flagged Shipments (&gt; 7 Days)</button>
+      </div>
+      <label class="toggle-flagged" id="flagged-filter-wrap">
+        <input type="checkbox" id="only-flagged-tickets" />
+        <span>Show flagged tickets only</span>
+      </label>
+    </div>
+
+    <!-- Open Tickets View -->
+    <section id="tab-tickets" class="tab-content active">
+      <div id="tickets-list" class="tickets-list"></div>
+    </section>
+
+    <!-- Delayed Shipments View -->
+    <section id="tab-delayed" class="tab-content hidden">
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Created</th>
+                <th>Age</th>
+                <th>Courier / AWB</th>
+                <th>Items</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="delayed-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

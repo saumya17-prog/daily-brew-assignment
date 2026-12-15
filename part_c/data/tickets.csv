@@ -1,0 +1,44 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876500011,2026-12-12T10:15:00,email,Following up again on my cold brew order DB10231 — still no delivery!,open
+T504,9808705238,2026-12-13T15:00:00,whatsapp,where is my order?? it's been days,open
+T505,9808705238,2026-12-13T13:00:00,whatsapp,"Hi, can you check my AWB status? Still waiting.",open
+T506,9253815116,2026-12-10T17:00:00,whatsapp,refund status? my parcel went back to origin,open
+T507,9253815116,2026-12-15T17:00:00,email,"Order not delivered yet, please share tracking update.",open
+T508,9293720285,2026-12-13T08:00:00,email,Package says shipped last week but no update after that.,open
+T509,9293720285,2026-12-15T11:00:00,whatsapp,Need help with my order delivery date,open
+T510,9889991777,2026-12-10T16:00:00,email,Please cancel or tell me where my shipment is.,open
+T511,9889991777,2026-12-10T15:00:00,instagram,"My cold brew hasn't arrived, when will it come?",open
+T512,9254785699,2026-12-15T08:00:00,email,"Order not delivered yet, please share tracking update.",open
+T513,9254785699,2026-12-11T08:00:00,email,Package says shipped last week but no update after that.,open
+T514,9845122940,2026-12-08T16:00:00,instagram,"My cold brew hasn't arrived, when will it come?",open
+T515,9384027113,2026-12-06T16:00:00,whatsapp,Need help with my order delivery date,open
+T516,9203848421,2026-12-10T08:00:00,email,Please cancel or tell me where my shipment is.,open
+T517,9362863730,2026-12-03T06:00:00,instagram,"My cold brew hasn't arrived, when will it come?",open
+T518,9452794611,2026-12-01T11:00:00,instagram,"My cold brew hasn't arrived, when will it come?",open
+T519,9103807155,2026-12-13T16:00:00,whatsapp,"Hi, can you check my AWB status? Still waiting.",open
+T520,9835098955,2026-12-12T13:00:00,whatsapp,refund status? my parcel went back to origin,open
+T521,9688343096,2026-12-09T13:00:00,whatsapp,where is my order?? it's been days,open
+T522,9937643439,2026-12-08T09:00:00,whatsapp,Need help with my order delivery date,open
+T523,9278632824,2026-12-04T16:00:00,whatsapp,Need help with my order delivery date,open
+T524,9904187231,2026-12-07T11:00:00,whatsapp,refund status? my parcel went back to origin,open
+T525,9441639230,2026-12-05T14:00:00,email,Package says shipped last week but no update after that.,open
+T526,9882839238,2026-12-01T15:00:00,whatsapp,Need help with my order delivery date,open
+T527,9602564736,2026-12-08T06:00:00,whatsapp,Need help with my order delivery date,open
+T528,9523076025,2026-12-02T13:00:00,whatsapp,where is my order?? it's been days,closed
+T529,9908304440,2026-12-05T08:00:00,whatsapp,where is my order?? it's been days,closed
+T530,9139956218,2026-12-02T06:00:00,whatsapp,where is my order?? it's been days,closed
+T531,9335493870,2026-12-04T07:00:00,instagram,"My cold brew hasn't arrived, when will it come?",closed
+T532,9994310083,2026-12-11T09:00:00,email,Please cancel or tell me where my shipment is.,closed
+T533,9676140134,2026-12-11T07:00:00,whatsapp,Need help with my order delivery date,closed
+T534,9414797776,2026-12-01T07:00:00,email,"Order not delivered yet, please share tracking update.",closed
+T535,9901834280,2026-12-07T14:00:00,whatsapp,refund status? my parcel went back to origin,closed
+T536,9721358005,2026-12-09T17:00:00,email,Please cancel or tell me where my shipment is.,closed
+T537,9643271261,2026-12-01T13:00:00,email,Package says shipped last week but no update after that.,closed
+T538,9449165212,2026-12-14T14:00:00,email,Package says shipped last week but no update after that.,closed
+T539,9263894795,2026-12-12T15:00:00,whatsapp,refund status? my parcel went back to origin,closed
+T540,9518744974,2026-12-05T12:00:00,email,Please cancel or tell me where my shipment is.,closed
+T541,9873174285,2026-12-03T17:00:00,email,Package says shipped last week but no update after that.,closed
+T542,9394539550,2026-12-02T16:00:00,whatsapp,refund status? my parcel went back to origin,closed
+T543,9558234365,2026-12-08T06:00:00,email,Please cancel or tell me where my shipment is.,closed

@@ -1,0 +1,3 @@
+- id: kb-014
+  topic: offers
+  text: Shipping is free across India on prepaid orders of ₹499 or more. Orders under ₹499 have a ₹49 delivery fee. Cash on Delivery (COD) has an extra ₹30 handling fee.

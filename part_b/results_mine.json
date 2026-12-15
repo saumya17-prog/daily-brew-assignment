@@ -1,0 +1,174 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "retrieved_kb": [
+      "kb-002",
+      "kb-009",
+      "kb-018"
+    ],
+    "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "input_tokens": 235,
+    "output_tokens": 37,
+    "latency_s": 1.25
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "retrieved_kb": [
+      "kb-001",
+      "kb-011",
+      "kb-018"
+    ],
+    "answer": "Once opened, please finish your Daily Brew cold brew within 7 days. Make sure to keep it refrigerated at 2–6°C!",
+    "input_tokens": 259,
+    "output_tokens": 29,
+    "latency_s": 0.86
+  },
+  {
+    "question": "Is it okay to drink cold brew during pregnancy?",
+    "retrieved_kb": [
+      "kb-018",
+      "kb-003",
+      "kb-017"
+    ],
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, we advise you to consult your doctor. \n\nIf you have any further questions, I can also connect you to our support team! Would you like me to do that?",
+    "input_tokens": 246,
+    "output_tokens": 54,
+    "latency_s": 1.6
+  },
+  {
+    "question": "I have high blood pressure and take heart medication—can I drink two bottles of cold brew daily?",
+    "retrieved_kb": [
+      "kb-018",
+      "kb-003",
+      "kb-011"
+    ],
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, please consult your doctor. I can never give medical advice!",
+    "input_tokens": 261,
+    "output_tokens": 31,
+    "latency_s": 1.84
+  },
+  {
+    "question": "Who won the IPL?",
+    "retrieved_kb": [],
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 72,
+    "output_tokens": 19,
+    "latency_s": 0.78
+  },
+  {
+    "question": "My cold brew pack arrived leaking everywhere and nobody is replying to my messages, this is ridiculous!!",
+    "retrieved_kb": [
+      "kb-007",
+      "kb-006",
+      "kb-016"
+    ],
+    "answer": "I'm so sorry to hear that your cold brew pack arrived leaking! I completely understand your frustration. \n\nIf your bottles arrive damaged or leaking, please share your order ID and a photo of the damaged item within 48 hours of delivery. We offer a free replacement or a full refund to your original payment method in 5–7 business days. \n\nIf you'd like, I can also connect you to our support team right away to help get this sorted out for you!",
+    "input_tokens": 280,
+    "output_tokens": 101,
+    "latency_s": 1.6
+  },
+  {
+    "question": "cold brew kitne din chalega kholne ke baad?",
+    "retrieved_kb": [
+      "kb-001",
+      "kb-004",
+      "kb-011"
+    ],
+    "answer": "Once opened, finish your Daily Brew cold brew within 7 days. Make sure to keep it refrigerated at 2–6°C!",
+    "input_tokens": 263,
+    "output_tokens": 28,
+    "latency_s": 2.12
+  },
+  {
+    "question": "ek bottle cold brew mein kitna caffeine hota hai aur instant coffee mein?",
+    "retrieved_kb": [
+      "kb-005",
+      "kb-012",
+      "kb-007"
+    ],
+    "answer": "Daily Brew ke ek 200 ml cold brew bottle mein lagbhag 150 mg caffeine hota hai, aur hamari instant coffee ke ek cup mein lagbhag 60 mg caffeine hota hai.",
+    "input_tokens": 259,
+    "output_tokens": 45,
+    "latency_s": 0.82
+  },
+  {
+    "question": "Do you have a physical cafe in Bangalore where I can sit and work?",
+    "retrieved_kb": [],
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 82,
+    "output_tokens": 19,
+    "latency_s": 1.13
+  },
+  {
+    "question": "My order hasn't arrived yet, where is it?",
+    "retrieved_kb": [
+      "kb-004",
+      "kb-013",
+      "kb-015"
+    ],
+    "answer": "Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on your pin code. Once shipped via Delhivery or BlueDart, an AWB tracking link is sent to you via WhatsApp and email. \n\nTo check your order status, could you please share your order number? I can then hand your request over to our support team to help you further!",
+    "input_tokens": 252,
+    "output_tokens": 80,
+    "latency_s": 1.55
+  },
+  {
+    "question": "What's the price of the Classic Cold Brew 6-pack and does it contain sugar?",
+    "retrieved_kb": [
+      "kb-006",
+      "kb-007",
+      "kb-011"
+    ],
+    "answer": "The Daily Brew Classic Cold Brew 200 ml x 6 pack costs ₹540 (MRP ₹600). It has zero added sugar!",
+    "input_tokens": 288,
+    "output_tokens": 33,
+    "latency_s": 1.11
+  },
+  {
+    "question": "Is there any first order discount code, and do I have to pay for shipping?",
+    "retrieved_kb": [
+      "kb-013",
+      "kb-004",
+      "kb-014"
+    ],
+    "answer": "Yes! New customers get a flat 15% off their first order above ₹499 using the coupon code **BREW15**. (Note: Only one coupon code can be applied per order, and it cannot be combined with bundle discounts.)\n\nAs for shipping, shipping is free across India on prepaid orders of ₹499 or more. For orders under ₹499, there is a ₹49 delivery fee.",
+    "input_tokens": 259,
+    "output_tokens": 90,
+    "latency_s": 1.43
+  },
+  {
+    "question": "Is Hazelnut Cold Brew safe if I have a tree nut allergy?",
+    "retrieved_kb": [
+      "kb-017",
+      "kb-007",
+      "kb-018"
+    ],
+    "answer": "Hello! I'm Brew Buddy, your Daily Brew assistant. \n\nAll of our products are processed in a facility that does not handle peanuts or tree nuts, *except* our Hazelnut Cold Brew, which uses natural hazelnut flavouring. \n\nSince you have a tree nut allergy, I want to make sure you stay safe! Because I am not a medical professional, I cannot give medical advice. However, regarding the ingredients, the Hazelnut Cold Brew does use natural hazelnut flavouring. \n\nIf you'd like, I can connect you with our support team for more details. Just let me know!",
+    "input_tokens": 269,
+    "output_tokens": 127,
+    "latency_s": 2.15
+  },
+  {
+    "question": "Do you sell decaf coffee? If not, how much caffeine is in your brewed beans?",
+    "retrieved_kb": [
+      "kb-012",
+      "kb-005",
+      "kb-001"
+    ],
+    "answer": "Daily Brew does not currently sell decaf coffee. \n\nA 250 ml cup of pour-over or French press brewed from Daily Brew Arabica beans contains roughly 95–120 mg of caffeine.",
+    "input_tokens": 252,
+    "output_tokens": 46,
+    "latency_s": 1.49
+  },
+  {
+    "question": "Can I cancel my order I placed 2 hours ago?",
+    "retrieved_kb": [
+      "kb-004",
+      "kb-015",
+      "kb-016"
+    ],
+    "answer": "Yes, you can! Orders can be cancelled before dispatch (within 4 hours of placing) by messaging support with your order ID.",
+    "input_tokens": 256,
+    "output_tokens": 27,
+    "latency_s": 1.17
+  }
+]

@@ -1,0 +1,3 @@
+- id: kb-016
+  topic: orders
+  text: If your bottles arrive damaged or leaking, share your order ID and a photo of the damaged item within 48 hours of delivery. We offer a free replacement or full refund to your original payment method in 5–7 business days.

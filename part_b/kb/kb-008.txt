@@ -1,0 +1,3 @@
+- id: kb-008
+  topic: products
+  text: Daily Brew Medium-Dark Roast Whole Beans (250g) cost ₹399 and are sourced from Chikmagalur estates. Daily Brew Freeze-Dried Instant Coffee (100g jar) costs ₹249 and makes about 50 cups.

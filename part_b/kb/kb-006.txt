@@ -1,0 +1,3 @@
+- id: kb-006
+  topic: products
+  text: Daily Brew Classic Cold Brew 200 ml x 6 pack costs ₹540 (MRP ₹600). Ingredients are filtered water and 100% Arabica roasted coffee with zero added sugar or preservatives.

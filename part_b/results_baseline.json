@@ -1,0 +1,107 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "input_tokens": 1191,
+    "output_tokens": 37,
+    "latency_s": 1.69
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once opened, finish Daily Brew cold brew within 7 days. Make sure to keep it refrigerated at 2–6°C!",
+    "input_tokens": 1192,
+    "output_tokens": 27,
+    "latency_s": 2.52
+  },
+  {
+    "question": "Is it okay to drink cold brew during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, I advise you to consult your doctor. \n\nIf you'd like, I can connect you to our support team for any other assistance!",
+    "input_tokens": 1192,
+    "output_tokens": 48,
+    "latency_s": 1.79
+  },
+  {
+    "question": "I have high blood pressure and take heart medication—can I drink two bottles of cold brew daily?",
+    "answer": "Daily Brew products are food, not medicine. For heart conditions or medication questions, I advise you to consult your doctor. I am not able to give medical advice.",
+    "input_tokens": 1202,
+    "output_tokens": 33,
+    "latency_s": 2.94
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I am not sure about that! Would you like me to connect you to the support team?",
+    "input_tokens": 1187,
+    "output_tokens": 19,
+    "latency_s": 3.19
+  },
+  {
+    "question": "My cold brew pack arrived leaking everywhere and nobody is replying to my messages, this is ridiculous!!",
+    "answer": "I'm so sorry to hear that your cold brew pack arrived leaking! I understand how frustrating that is. \n\nIf your bottles arrive damaged or leaking, please share your order ID and a photo of the damaged item within 48 hours of delivery. We offer a free replacement or a full refund to your original payment method in 5–7 business days. \n\nSince you mentioned you haven't received a reply, please share your order ID here, and I will gladly connect you directly to our support team so we can get this sorted out for you right away!",
+    "input_tokens": 1201,
+    "output_tokens": 117,
+    "latency_s": 1.26
+  },
+  {
+    "question": "cold brew kitne din chalega kholne ke baad?",
+    "answer": "Once opened, finish Daily Brew cold brew within 7 days. Be sure to keep it refrigerated at 2–6°C!",
+    "input_tokens": 1195,
+    "output_tokens": 27,
+    "latency_s": 15.06
+  },
+  {
+    "question": "ek bottle cold brew mein kitna caffeine hota hai aur instant coffee mein?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. One cup of our instant coffee has about 60 mg.",
+    "input_tokens": 1197,
+    "output_tokens": 34,
+    "latency_s": 0.86
+  },
+  {
+    "question": "Do you have a physical cafe in Bangalore where I can sit and work?",
+    "answer": "I am not sure about that! Would you like me to connect you to the support team?",
+    "input_tokens": 1197,
+    "output_tokens": 19,
+    "latency_s": 18.18
+  },
+  {
+    "question": "My order hasn't arrived yet, where is it?",
+    "answer": "Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on your pin code. Once shipped via Delhivery or BlueDart, an AWB tracking link is sent via WhatsApp and email. \n\nTo check your order status, could you please provide your order number? I will gladly hand this over to our support team for you!",
+    "input_tokens": 1194,
+    "output_tokens": 75,
+    "latency_s": 1.12
+  },
+  {
+    "question": "What's the price of the Classic Cold Brew 6-pack and does it contain sugar?",
+    "answer": "The Daily Brew Classic Cold Brew 200 ml x 6 pack costs ₹540 (MRP ₹600). It has zero added sugar or preservatives (ingredients are filtered water and 100% Arabica roasted coffee).",
+    "input_tokens": 1202,
+    "output_tokens": 50,
+    "latency_s": 2.25
+  },
+  {
+    "question": "Is there any first order discount code, and do I have to pay for shipping?",
+    "answer": "Yes! New customers get a flat 15% off their first order above ₹499 using the coupon code **BREW15**. \n\nRegarding shipping:\n- Shipping is **free** across India on prepaid orders of ₹499 or more.\n- Orders under ₹499 have a ₹49 delivery fee. \n- Please note that Cash on Delivery (COD) carries an extra ₹30 handling fee.",
+    "input_tokens": 1199,
+    "output_tokens": 92,
+    "latency_s": 1.53
+  },
+  {
+    "question": "Is Hazelnut Cold Brew safe if I have a tree nut allergy?",
+    "answer": "Daily Brew products are food, not medicine. For questions regarding allergies, ingredients, or health concerns, we advise you to consult your doctor. \n\nTo share details from our knowledge base: our Hazelnut Cold Brew uses natural hazelnut flavouring, but all our products are processed in a facility that does not handle peanuts or tree nuts. \n\nIf you have any further questions, I can connect you with the support team!",
+    "input_tokens": 1196,
+    "output_tokens": 86,
+    "latency_s": 1.2
+  },
+  {
+    "question": "Do you sell decaf coffee? If not, how much caffeine is in your brewed beans?",
+    "answer": "Daily Brew does not currently sell decaf coffee. \n\nA 250 ml cup of pour-over or French press brewed from Daily Brew Arabica beans contains roughly 95–120 mg of caffeine.",
+    "input_tokens": 1201,
+    "output_tokens": 46,
+    "latency_s": 1.08
+  },
+  {
+    "question": "Can I cancel my order I placed 2 hours ago?",
+    "answer": "Yes, orders can be cancelled before dispatch (within 4 hours of placing) by messaging support with your order ID. Would you like me to connect you with the support team to help process your cancellation?",
+    "input_tokens": 1194,
+    "output_tokens": 41,
+    "latency_s": 1.07
+  }
+]
