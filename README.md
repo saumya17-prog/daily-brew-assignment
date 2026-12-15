@@ -4,21 +4,36 @@ Customer assistant optimization (**Part B**) and internal "Where is my order?" s
 
 ---
 
-## Quick Start (< 5 minutes)
+## Quick Start (Under 5 Minutes)
 
-### 1. Install dependencies
+### 1. Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Configure API key (Part B only)
+### 2. Configure API Key (Part B Only)
+
+Copy `.env.example` to `.env` and add your Gemini API key.
+
 ```bash
 cp .env.example .env
-# Edit .env and add your GEMINI_API_KEY (from Google AI Studio)
 ```
-> Keep `.env` out of git. It is already listed in `.gitignore`.
 
-### 3. Run Part B (Brew Buddy evaluation)
+Edit `.env`:
+
+```env
+GEMINI_API_KEY=your_google_ai_studio_api_key_here
+GEMINI_MODEL=gemini-3.5-flash-lite
+GEMINI_USD_TO_INR=85.0
+```
+
+Get your API key from [Google AI Studio](https://aistudio.google.com/apikey).
+
+**Important:** Never upload `.env` or expose your API key on GitHub.
+
+### 3. Run Part B — Brew Buddy Evaluation
+
 ```bash
 cd part_b
 python baseline.py
@@ -26,15 +41,24 @@ python brew_buddy.py
 python evaluate.py --show-answers
 ```
 
-### 4. Run Part C ("Where is my order?" Support Tool)
+### 4. Run Part C — Support Tool
+
+Open a new terminal from the project root:
+
 ```bash
 cd part_c
 python generate_data.py
 uvicorn app:app --reload --port 8000
 ```
-Open `http://127.0.0.1:8000` in your browser.
 
-### 5. Run automated tests
+Open your browser:
+
+http://127.0.0.1:8000
+
+### 5. Run Automated Tests
+
+From the project root:
+
 ```bash
 python -m unittest discover -s tests
 ```
@@ -43,56 +67,205 @@ python -m unittest discover -s tests
 
 ## Part B: Making Brew Buddy Cheaper and Better
 
-### What changed and why
-`baseline.py` sends all 18 KB entries (`part_b/kb/*`) in every system prompt. `brew_buddy.py` builds on `baseline.py` using **Okapi BM25 retrieval (top-3 entries)** plus a **Hinglish-to-English query expansion map** (so queries like *"cold brew kitne din chalega kholne ke baad?"* map `kitne/din/chalega/kholne` to `days/last/opening` and retrieve `kb-001` instead of missing it). When no KB entry matches at all (e.g., *"Who won the IPL?"*), retrieval sends a 1-line empty-context marker instead of the whole KB.
+### What I Implemented
 
-Why BM25 + Hinglish expansion instead of embeddings?
-- Zero extra API calls (embeddings would add latency and cost per query).
-- Fully deterministic and easy to inspect (`retrieved_kb` is saved in `results_mine.json`).
-- Works cleanly for a 15–100 entry FAQ knowledge base.
+The baseline implementation (`baseline.py`) sends all 18 KB entries from `part_b/kb/` in every system prompt.
 
-### Results Table (15 questions)
-Cost formula used (`gemini-2.5-flash` standard paid rates: `$0.30` / 1M input tokens, `$2.50` / 1M output tokens, `1 USD = ₹85`):
+My optimized implementation (`brew_buddy.py`) improves retrieval using:
 
-$$\text{Cost per 1,000 questions (₹)} = \left(\frac{\text{avg\_in}}{10^6} \times 0.30 + \frac{\text{avg\_out}}{10^6} \times 2.50\right) \times 1000 \times 85$$
+- **Okapi BM25:** Retrieves only the top 3 relevant knowledge-base entries.
+- **Hinglish Query Expansion:** Maps Hinglish words to English keywords to improve retrieval.
+- **Empty Context Handling:** If no relevant KB entry matches, the system sends a one-line empty-context marker instead of the entire knowledge base.
 
-| Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (₹) | Avg latency (s) | Good answers (out of 15) |
+For example, a query such as:
+
+"Cold brew kitne din chalega kholne ke baad?"
+
+is expanded using Hinglish aliases such as `kitne`, `din`, `chalega`, and `kholne` to improve retrieval of relevant knowledge-base content.
+
+### Why BM25 Instead of Embeddings?
+
+1. No additional embedding API calls.
+2. Lower retrieval overhead.
+3. Deterministic and easy to inspect.
+4. Suitable for a small FAQ knowledge base.
+5. Retrieved entries can be inspected in `results_mine.json`.
+
+### Evaluation Results
+
+The following results were measured across 15 questions using `gemini-2.5-flash` during the original evaluation.
+
+| Version | Avg input tokens | Avg output tokens | Estimated cost per 1,000 questions | Avg latency | Good answers |
 |---|---:|---:|---:|---:|---:|
-| Baseline | 1196.0 | 50.1 | ₹41.14 | 3.72 | 15 / 15 |
-| Mine (BM25 Top-3) | 235.5 | 51.1 | ₹16.86 | 1.39 | 15 / 15 |
+| Baseline | 1196.0 | 50.1 | ₹41.14 | 3.72 s | 15/15 |
+| Mine (BM25 Top-3) | 235.5 | 51.1 | ₹16.86 | 1.39 s | 15/15 |
 
-*(Measured across all 15 questions in `part_b/eval/questions.txt` via `python evaluate.py --show-answers` using `gemini-2.5-flash`: **80.3% reduction in input tokens**, **59.0% lower estimated cost**, and **2.68× faster average latency** while maintaining 15/15 answer quality. Note: on Q11 and Q12, Baseline included minor extra KB details like COD fee/ingredients that Mine omitted while still answering the user's question accurately.)*
+**Measured improvements:**
 
-### Bonus: Expanding to Dubai (AED, new delivery times, English/Arabic) without copy-pasting
-Move market-specific values out of prose into a market config + localized KB metadata:
-1. Keep a shared `kb/core/` folder for market-agnostic entries (`kb-001` storage, `kb-002` home brewing, `kb-003` health safety, `kb-005` caffeine).
-2. Add a `markets/{country}.json` config (`IN`, `AE`) holding `currency`, `delivery_sla`, `free_shipping_threshold`, `support_channel`, and product prices, plus market-tagged KB overrides (`kb/ae/`).
-3. At request time, select the retriever slice `core + markets[country]` and pass `respond_language` (`en` or `ar`) in the system prompt template, rendering `{delivery_sla}` and `{currency}` placeholders dynamically rather than duplicating the entire KB and prompt codebase.
+- 80.3% fewer average input tokens.
+- 59.0% lower estimated cost.
+- 2.68× faster average response time.
+- 15/15 good answers for both implementations.
+
+**Cost calculation assumptions:**
+
+The original evaluation used the following `gemini-2.5-flash` pricing assumptions:
+
+- Input: $0.30 per 1 million tokens.
+- Output: $2.50 per 1 million tokens.
+- Exchange rate: $1 = ₹85.
+
+These are historical evaluation assumptions, not a claim about the current model's pricing.
+
+**Note:** The current `.env.example` configuration uses `gemini-3.5-flash-lite`. The results above have not been remeasured using this model. A new evaluation is required to produce directly comparable results for the updated model.
+
+### Bonus: Expanding to Dubai
+
+The application can be extended to support additional markets without duplicating the entire codebase.
+
+1. Maintain shared knowledge-base entries in a common folder.
+2. Create market-specific configurations such as `IN` and `AE`.
+3. Store currency, delivery timelines, prices, and support channels in market configurations.
+4. Add localized knowledge-base entries for different markets.
+5. Pass the selected language and market information into the system prompt.
 
 ---
 
-## Part C: "Where is my order?" Internal Support Tool
+## Part C: Where Is My Order? — Internal Support Tool
 
-### Features implemented
-- **Dataset (`part_c/generate_data.py`)**: Expands the 4 sample orders (`DB10231`–`DB10234`) to **1,000 rows** in `part_c/data/orders.csv` and the 2 sample tickets (`T501`–`T502`) to **43 tickets** in `part_c/data/tickets.csv`.
-- **SQLite + Indexes (`part_c/db.py`)**: Loads both CSVs into `support.db` and exposes fast indexed queries.
-- **Unified Search**: Search by **phone number**, **Order ID**, or **AWB**—resolves the customer's phone number and returns **all of that customer's orders, newest first**.
-- **Suggested Replies**: Each open ticket displays the customer's latest order and drafts a status-aware reply (`packed`, `shipped`, `delivered`, `returned`), editable in-place before clicking **Send & Resolve** (saved to `ticket_replies` in SQLite).
-- **Flags**:
-  1. Orders **shipped more than 7 days ago and still not delivered** (`status = 'shipped'` and `created_at < now - 7 days`), highlighted in search results, tickets, and the dedicated **Flagged Shipments (> 7 Days)** tab.
-  2. Customers with **more than 1 open ticket**, highlighted with a red badge and filterable via **Show flagged tickets only**.
+### Features Implemented
 
-### Scaling Answer: What if we had 1 lakh (100,000) orders?
-Yes, search would still be fast because this tool loads `orders.csv` into **SQLite** with **B-tree indexes** (`O(log N)` lookup, ~17 comparisons for 100,000 rows, typically < 2 ms):
-- `CREATE INDEX idx_orders_phone_created ON orders (customer_phone, created_at DESC)` — makes "all orders for this customer, newest first" an index-only range scan without sorting.
-- `CREATE INDEX idx_orders_awb ON orders (awb)` and `PRIMARY KEY (order_id)` — makes Order ID and AWB lookups `O(log N)` instead of scanning all 100,000 CSV rows (`O(N)`).
-- `CREATE INDEX idx_orders_status_created ON orders (status, created_at)` — keeps the `shipped > 7 days` flag query fast without a full table scan.
+**1. Dataset Generation**
 
-*(Without SQLite, scanning a 100k-row CSV on every request would be `O(N)`; in-memory Python `dict` hash maps keyed by `customer_phone`, `order_id`, and `awb` would give `O(1)` lookup, but SQLite gives persistent writes for ticket replies and survives restarts cleanly.)*
+- Expanded 4 sample orders into 1,000 order records.
+- Expanded 2 sample tickets into 43 support tickets.
+- Generated datasets are stored in CSV files.
+
+**2. SQLite Database**
+
+- Loads order and ticket data into SQLite.
+- Uses database indexes for efficient searching.
+- Stores ticket replies persistently.
+
+**3. Unified Search**
+
+Supports searching using:
+
+- Customer phone number.
+- Order ID.
+- AWB (tracking number).
+
+The application identifies the customer's phone number and displays all their orders, newest first.
+
+**4. Suggested Replies**
+
+- Displays the customer's latest order.
+- Generates status-aware suggested replies.
+- Supports packed, shipped, delivered, and returned order statuses.
+- Allows support agents to edit responses.
+- Saves replies when the agent clicks Send & Resolve.
+
+**5. Support Flags**
+
+Two important flags are implemented:
+
+- **Delayed Shipments:** Identifies orders shipped more than 7 days ago that are still not delivered.
+- **Multiple Open Tickets:** Identifies customers with more than one unresolved support ticket.
+
+The dashboard provides a dedicated Flagged Shipments tab and a filter for flagged tickets.
+
+### Scaling: What If There Were 100,000 Orders?
+
+The application uses SQLite indexes to support efficient lookups.
+
+Important indexes include:
+
+```sql
+CREATE INDEX idx_orders_phone_created
+ON orders (customer_phone, created_at DESC);
+
+CREATE INDEX idx_orders_awb
+ON orders (awb);
+
+CREATE INDEX idx_orders_status_created
+ON orders (status, created_at);
+```
+
+The Order ID is indexed through its primary key.
+
+These indexes reduce the need to scan the entire dataset for individual searches.
+
+For 100,000 orders, indexed lookups have approximately O(log N) complexity rather than a full O(N) table scan.
+
+SQLite also provides persistent storage for ticket replies and maintains data across application restarts.
 
 ---
 
-## What I'd Do Next With Another Week
-1. **Part B — Order-status fast path & caching**: Skip the LLM completely for pure order-status intents (saving 100% of tokens on those queries) or directly link Part B's order lookup to Part C's SQLite database when a customer provides an order ID.
-2. **Part B — Multilingual evaluation**: Add Arabic/Hindi test cases and an automated LLM-as-a-judge script alongside manual scoring.
-3. **Part C — Live courier webhook & SLA alerts**: Ingest Delhivery/BlueDart webhook updates (`out_for_delivery`, `ndr_failed`) instead of relying only on `created_at` age, and add pagination + user authentication for support agents.
+## What I Would Improve With Another Week
+
+### Part B
+
+1. Add an order-status fast path to avoid unnecessary LLM calls for simple order-status questions.
+2. Connect Part B with Part C's SQLite database where appropriate.
+3. Add multilingual evaluation using Hindi and Arabic questions.
+4. Implement automated answer-quality evaluation.
+
+### Part C
+
+1. Integrate live courier tracking using delivery webhooks.
+2. Add delivery SLA alerts.
+3. Implement pagination for large datasets.
+4. Add authentication and role-based access for support agents.
+
+---
+
+## Project Structure
+
+```text
+daily-brew-assignment/
+│
+├── part_b/
+│   ├── baseline.py
+│   ├── brew_buddy.py
+│   ├── evaluate.py
+│   ├── kb/
+│   └── eval/
+│
+├── part_c/
+│   ├── app.py
+│   ├── db.py
+│   ├── generate_data.py
+│   ├── data/
+│   └── static/
+│
+├── tests/
+├── ai-logs/
+├── AGENTS.md
+├── AI_NOTES.md
+├── README.md
+├── requirements.txt
+├── .env.example
+└── .gitignore
+```
+
+---
+
+## Technologies Used
+
+- Python
+- Gemini API
+- BM25 Retrieval
+- SQLite
+- FastAPI
+- HTML
+- CSS
+- JavaScript
+- Git and GitHub
+
+---
+
+## Author
+
+**Saumya Jain**
+
+Daily Brew — Tech Intern Assignment (Parts B & C)
